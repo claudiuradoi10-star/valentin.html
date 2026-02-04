@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>💘 Întrebare serioasă 💘</title>
+
+<style>
+body {
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+}
+
+/* CUTIA PRINCIPALĂ */
+.container {
+    background: rgba(0,0,0,0.25);
+    padding: 40px;
+    border-radius: 25px;
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    color: white;
+}
+
+.left {
+    width: 200px;
+}
+
+#poza {
+    display: none;
+    width: 120px;
+    border-radius: 20px;
+    transition: transform 0.3s ease;
+}
+
+.right {
+    text-align: center;
+}
+
+button {
+    font-size: 28px;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    margin: 15px;
+    font-weight: bold;
+}
+
+#da {
+    background: #4CAF50;
+    color: white;
+}
+
+#nu {
+    background: #f44336;
+    color: white;
+    transition: transform 0.3s ease;
+}
+
+/* STICKER WHATSAPP */
+#sticker {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+}
+
+.sticker-box {
+    background: white;
+    border-radius: 22px;
+    padding: 14px;
+    width: 260px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    animation: pop 0.4s ease;
+    text-align: center;
+}
+
+.sticker-box img {
+    width: 100%;
+    border-radius: 16px;
+}
+
+.sticker-box p {
+    margin-top: 10px;
+    font-size: 18px;
+    color: #333;
+    font-weight: bold;
+}
+
+@keyframes pop {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="intrebare">
+
+    <div class="left">
+        <img id="poza" src="pisi.png">
+    </div>
+
+    <div class="right">
+        <h1>💖 Vrei să fii Valentinul meu? 💖</h1>
+        <button id="da" onclick="yes()">DA 😍</button>
+        <button id="nu" onclick="clickNo()">NU 🙄</button>
+    </div>
+
+</div>
+
+<!-- STICKER -->
+<div id="sticker">
+    <div class="sticker-box">
+        <img src="paris.png">
+        <p>Te lași greu, nemernico 😈❤️<br>Te iubesc 💘</p>
+    </div>
+</div>
+
+<script>
+let noScale = 1;
+let imgScale = 1;
+
+function clickNo() {
+    const nu = document.getElementById("nu");
+    const img = document.getElementById("poza");
+
+    img.style.display = "block";
+    imgScale += 0.3;
+    img.style.transform = `scale(${imgScale})`;
+
+    noScale -= 0.15;
+    if (noScale <= 0) {
+        nu.style.display = "none";
+    } else {
+        nu.style.transform = `scale(${noScale})`;
+    }
+}
+
+function yes() {
+    document.getElementById("intrebare").style.display = "none";
+    document.getElementById("sticker").style.display = "flex";
+}
+</script>
+
+</body>
+</html>
